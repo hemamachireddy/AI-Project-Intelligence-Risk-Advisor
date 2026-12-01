@@ -1,0 +1,7 @@
+task_id,task_name,owner,due_date,priority,status,notes
+T001,Schema Design and Review,Vikram Mehta,2026-04-05,High,Completed,Approved by architecture board
+T002,Support Log Ingestion Module,Vikram Mehta,2026-04-25,High,In Progress,On track for sprint 2
+T003,Executive KPI Dashboard UI,Ananya Rao,2026-05-12,Medium,In Progress,Waiting for final metric labels
+T004,CloudCRM Webhook Integration,Vikram Mehta,2026-05-05,High,Blocked,Waiting on external vendor sandbox credentials; critical dependency delay
+T005,Automated UAT Regression Suite,Sneha Kulkarni,2026-06-10,High,Pending,Cannot start until T004 unblocked
+T006,Security Audit Checklist,Unassigned,TBD,Medium,Open,Needs owner and target date

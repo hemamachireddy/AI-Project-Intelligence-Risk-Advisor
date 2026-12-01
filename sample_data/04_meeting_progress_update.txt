@@ -1,0 +1,18 @@
+Project Phoenix - Weekly Progress and Risk Review Notes (2026-04-28)
+
+Confirmed Decisions:
+- Decided: Use PostgreSQL read-replica for analytics reporting (Approved by Ananya Rao).
+
+Pending Decisions:
+- Pending decision: Customer log retention period (90 days vs 365 days) awaiting Legal Team sign-off.
+- Pending decision: Whether Slack alert notifications are required for Alpha Release (TBD).
+
+Blockers and Unresolved Issues:
+- Blocker: CloudCRM vendor has not delivered sandbox API credentials, blocking integration testing.
+- Unresolved issue: Staging SSO login fails intermittently with gateway timeout errors; still investigating.
+- Resource Risk: Only one backend engineer knows the legacy CRM export format, creating a single point of failure.
+
+Action Items:
+- Action Item: Vikram Mehta to escalate with CloudCRM vendor for sandbox API keys by 2026-05-02.
+- Action Item: Sneha Kulkarni to prepare UAT regression test plan before 2026-05-12.
+- Action Item: Draft disaster recovery runbook for analytics database.

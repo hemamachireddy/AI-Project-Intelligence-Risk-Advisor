@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Project Intelligence &amp; Risk Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🧠</span>
+          <span class="logo-text">AI Risk Advisor</span>
+        </div>
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" data-section="dashboard-overview">
+              <span class="nav-icon">📊</span>
+              <span class="nav-label">Dashboard Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-section="document-upload">
+              <span class="nav-icon">📁</span>
+              <span class="nav-label">Document Upload</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-section="project-scope">
+              <span class="nav-icon">🎯</span>
+              <span class="nav-label">Scope &amp; Deliverables</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-section="risk-analysis">
+              <span class="nav-icon">⚠️</span>
+              <span class="nav-label">Risk Analysis</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-section="delivery-forecast">
+              <span class="nav-icon">📈</span>
+              <span class="nav-label">Delivery Forecast</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-section="blocker-tracking">
+              <span class="nav-icon">🚧</span>
+              <span class="nav-label">Blockers &amp; Issues</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-section="action-items">
+              <span class="nav-icon">✅</span>
+              <span class="nav-label">Action Items</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="version-badge">Milestone 1 &amp; 2</span>
+      </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content" id="main-content">
+
+      <!-- Global Analysis Status Banner -->
+      <div id="analysis-banner" class="analysis-banner" hidden aria-live="polite"></div>
+
+      <!-- 1. Dashboard Overview & Uploaded Documents -->
+      <section id="dashboard-overview" class="content-section active" aria-label="Dashboard Overview">
+        <div class="section-header section-header-row">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p class="section-subtitle">Knowledge base metrics, uploaded documents, and multi-agent project analysis</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="goto-upload-btn" type="button">Upload Documents</button>
+            <button class="btn btn-primary" id="analyze-btn" type="button">Analyze Project</button>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Documents</div>
+            <div class="metric-value" id="doc-count">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Chunks</div>
+            <div class="metric-value" id="chunk-count">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Vectors</div>
+            <div class="metric-value" id="vector-count">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Supported Formats</div>
+            <div class="metric-value metric-formats" id="formats-list">—</div>
+          </div>
+        </div>
+
+        <!-- Executive Snapshot after analysis -->
+        <div class="metrics-grid" id="analysis-summary-grid" hidden>
+          <div class="metric-card">
+            <div class="metric-label">Project Name</div>
+            <div class="metric-value metric-text-sm" id="summary-project-name">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Identified Risks</div>
+            <div class="metric-value" id="summary-risk-count">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Delivery Outlook</div>
+            <div class="metric-value metric-text-sm" id="summary-forecast-status">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Open Blockers &amp; Actions</div>
+            <div class="metric-value metric-text-sm" id="summary-blocker-action-count">—</div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">
+            <h2>Uploaded Documents</h2>
+          </div>
+          <div class="table-scroll-wrapper">
+            <table class="doc-table" aria-label="Uploaded documents">
+              <thead>
+                <tr>
+                  <th>Filename</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Chunks</th>
+                </tr>
+              </thead>
+              <tbody id="doc-table-body">
+                <tr class="empty-row">
+                  <td colspan="4">No documents processed yet. Upload files to get started.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Document Upload -->
+      <section id="document-upload" class="content-section" aria-label="Document Upload" hidden>
+        <div class="section-header section-header-row">
+          <div>
+            <h1>Document Upload</h1>
+            <p class="section-subtitle">Upload project proposals, requirements, CSV task lists, or meeting notes</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary analyze-trigger" type="button">Analyze Project</button>
+          </div>
+        </div>
+
+        <div class="upload-card">
+          <div class="upload-zone" id="upload-zone" role="region" aria-label="File upload area">
+            <div class="upload-zone-inner">
+              <div class="upload-icon">📄</div>
+              <p class="upload-title">Drag &amp; drop files here</p>
+              <p class="upload-subtitle">or click to browse</p>
+              <p class="upload-hint">Supported: PDF, DOCX, CSV, TXT &bull; Max 50 MB per file</p>
+              <input type="file" id="file-input" multiple accept=".pdf,.docx,.csv,.txt"
+                     aria-label="Choose files to upload">
+            </div>
+          </div>
+
+          <div id="selected-files-list" class="selected-files" aria-live="polite"></div>
+
+          <div class="upload-actions">
+            <button class="btn btn-primary" id="upload-btn" type="button" disabled>
+              Upload Documents
+            </button>
+            <button class="btn btn-secondary" id="clear-btn" type="button" disabled>
+              Clear Selection
+            </button>
+          </div>
+
+          <div id="upload-results" class="upload-results" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3. Project Scope and Deliverables -->
+      <section id="project-scope" class="content-section" aria-label="Project Scope and Deliverables" hidden>
+        <div class="section-header section-header-row">
+          <div>
+            <h1>Project Scope &amp; Deliverables</h1>
+            <p class="section-subtitle">Extracted by Agent 1 (Scope &amp; Deliverable Extraction Agent) via RAG retrieval</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary analyze-trigger" type="button">Analyze Project</button>
+          </div>
+        </div>
+        <div id="scope-content" class="agent-content">
+          <div class="empty-state-card">
+            <p>Click <strong>Analyze Project</strong> after uploading documents to extract project scope, objectives, deliverables, milestones, timelines, and responsibilities.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Risk Analysis -->
+      <section id="risk-analysis" class="content-section" aria-label="Risk Analysis" hidden>
+        <div class="section-header section-header-row">
+          <div>
+            <h1>Risk Analysis</h1>
+            <p class="section-subtitle">Identified risks, dependency gaps, and mitigation actions from Agent 2</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary analyze-trigger" type="button">Analyze Project</button>
+          </div>
+        </div>
+        <div id="risk-content" class="agent-content">
+          <div class="empty-state-card">
+            <p>Click <strong>Analyze Project</strong> after uploading documents to detect schedule risks, dependency gaps, and delivery challenges.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Delivery Forecast -->
+      <section id="delivery-forecast" class="content-section" aria-label="Delivery Forecast" hidden>
+        <div class="section-header section-header-row">
+          <div>
+            <h1>Delivery Forecast</h1>
+            <p class="section-subtitle">Evidence-grounded delivery outlook and challenge summary from Agent 2</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary analyze-trigger" type="button">Analyze Project</button>
+          </div>
+        </div>
+        <div id="forecast-content" class="agent-content">
+          <div class="empty-state-card">
+            <p>Click <strong>Analyze Project</strong> after uploading documents to generate an evidence-based delivery forecast.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Blockers and Unresolved Issues -->
+      <section id="blocker-tracking" class="content-section" aria-label="Blockers and Unresolved Issues" hidden>
+        <div class="section-header section-header-row">
+          <div>
+            <h1>Blockers &amp; Unresolved Issues</h1>
+            <p class="section-subtitle">Blockers, unresolved issues, and pending vs confirmed decisions from Agent 3</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary analyze-trigger" type="button">Analyze Project</button>
+          </div>
+        </div>
+        <div id="blocker-content" class="agent-content">
+          <div class="empty-state-card">
+            <p>Click <strong>Analyze Project</strong> after uploading documents to identify blockers, unresolved issues, and pending decisions.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Action Items -->
+      <section id="action-items" class="content-section" aria-label="Action Items" hidden>
+        <div class="section-header section-header-row">
+          <div>
+            <h1>Action Items</h1>
+            <p class="section-subtitle">Assigned tasks, deadlines, priorities, and recommended next actions from Agent 3</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary analyze-trigger" type="button">Analyze Project</button>
+          </div>
+        </div>
+        <div id="action-items-content" class="agent-content">
+          <div class="empty-state-card">
+            <p>Click <strong>Analyze Project</strong> after uploading documents to extract action items and recommended next steps.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Evidence Modal -->
+  <div id="evidence-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Supporting Document Evidence</h3>
+        <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="badge badge-info" id="modal-source">Source</span>
+        </div>
+        <pre id="modal-evidence-text" class="evidence-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
